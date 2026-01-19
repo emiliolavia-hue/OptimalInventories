@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimal Inventories: Operational Excellence with BigChange</title>
+    <meta name="description" content="A professional proposal for Optimal Inventories to unify CRM, scheduling, and property billing into one seamless process.">
+    <meta name="author" content="BigChange">
+
+    <style>
+        :root {
+            --bc-energy-blue: #0072CE;
+            --bc-navy: #0A2240;
+            --bc-green: #28E289;
+            --bc-orange: #FF6B00;
+            --bc-light-grey: #F4F4F8;
+            --bc-charcoal: #282922;
+            --bc-white: #FFFFFF;
+            --spacing-4: 1rem;
+            --spacing-8: 2rem;
+            --spacing-12: 3rem;
+            --spacing-16: 4rem;
+            --border-radius: 0.75rem;
+            --box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --transition-speed: 0.3s;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bc-white);
+            color: var(--bc-charcoal);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        section { padding: var(--spacing-16) 0; }
+        h1, h2, h3, h4 { color: var(--bc-navy); line-height: 1.2; margin-bottom: 1rem; }
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.2rem; border-bottom: 3px solid var(--bc-energy-blue); display: inline-block; padding-bottom: 0.5rem; margin-bottom: 3rem; }
+        
+        /* Hero Section */
+        #hero {
+            background-color: var(--bc-navy);
+            color: var(--bc-white);
+            padding: var(--spacing-16) 0;
+            text-align: center;
+        }
+        #hero h1 { color: white; }
+        #hero .subhead { font-size: 1.25rem; max-width: 850px; margin: 1.5rem auto 2.5rem; opacity: 0.9; color: white; }
+        
+        .meeting-links-container { 
+            background: rgba(255, 255, 255, 0.05); 
+            padding: 2.5rem; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .review-text { 
+            color: var(--bc-white); 
+            margin-bottom: 1.5rem; 
+            text-transform: uppercase; 
+            font-size: 1rem; 
+            letter-spacing: 1.5px; 
+            font-weight: 800;
+            display: block;
+        }
+        .button-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        
+        .access-note { font-size: 0.85rem; color: #cbd5e1; margin-top: 1.5rem; font-style: italic; }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all var(--transition-speed);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary { background-color: var(--bc-orange); color: var(--bc-white); border: none; }
+        .btn-outline { background-color: transparent; color: white; border: 1px solid white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* Branding Box */
+        .logo-box {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 1rem;
+        }
+        .logo-text {
+            color: #0A2240;
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Comparison Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+        .card { background-color: var(--bc-light-grey); padding: 3rem; border-radius: var(--border-radius); box-shadow: var(--box-shadow); height: 100%; }
+        .card ul { list-style: none; margin-top: 1.5rem; }
+        .card li { padding-left: 2.5rem; position: relative; margin-bottom: 1.5rem; font-size: 1.05rem; }
+        .card li::before {
+            content: ''; position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%;
+        }
+        .current li::before { background-color: #fca5a5; border: 2px solid #ef4444; }
+        .future li::before { background-color: #86efac; border: 2px solid #22c55e; }
+
+        /* Detail Grid */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .detail-card { 
+            padding: 2rem; 
+            border: 1px solid #e5e7eb; 
+            border-radius: var(--border-radius); 
+            transition: 0.3s;
+            background-color: white;
+        }
+        .detail-card:hover { border-color: var(--bc-energy-blue); box-shadow: var(--box-shadow); }
+        .detail-card h4 { color: var(--bc-energy-blue); font-size: 1.1rem; margin-bottom: 1rem; }
+
+        /* Timeline Styles */
+        .timeline { border-left: 4px solid var(--bc-energy-blue); padding-left: 2.5rem; margin-left: 1rem; max-width: 850px; margin: 0 auto; }
+        .step { margin-bottom: 3rem; position: relative; }
+        .step::before {
+            content: ''; position: absolute; left: -3.05rem; top: 0.5rem; width: 1.25rem; height: 1.25rem; 
+            background: white; border: 4px solid var(--bc-orange); border-radius: 50%;
+        }
+
+        footer { background-color: var(--bc-navy); color: white; padding: 4rem 0; text-align: center; }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap;">
+                    <div class="logo-box">
+                        <span class="logo-text">Optimal Inventories</span>
+                    </div>
+                    <span style="font-size: 2.5rem; font-weight: 300; color: var(--bc-energy-blue);">+</span>
+                    <img src="https://i.postimg.cc/ydbgqXFm/BigChange-White.png" alt="BigChange Logo" style="height: 54px;">
+                </div>
+                <h1>The Operational Backbone for Property Inventories</h1>
+                <p class="subhead">A strategic proposal to scale Optimal Inventories by unifying your CRM, scheduling, and property billing. While you continue using existing on-site reporting tools, BigChange manages the engine room of the business.</p>
+                
+                <div class="meeting-links-container">
+                    <span class="review-text">Review the Platform Demonstration</span>
+                    <div class="button-group">
+                        <a href="https://drive.google.com/file/d/17w8nv1q01xG4MHsoL6I3hfD5UYWqmZc/view?usp=drive_link" target="_blank" class="btn btn-primary">Watch Demo Recording</a>
+                        <a href="https://docs.google.com/document/d/11CsfyLxqUSUCfJuXSejuVRED5WcC1xTdYkdyBiQGDLo/edit?usp=sharing" target="_blank" class="btn btn-outline">View Transcript</a>
+                        <a href="https://docs.google.com/document/d/11CsfyLxqUSUCfJuXSejuVRED5WcC1xTdYkdyBiQGDLo/edit?usp=sharing" target="_blank" class="btn btn-outline">View Summary</a>
+                    </div>
+                </div>
+                <p class="access-note">*Note: You may need to request access to view these documents.</p>
+            </div>
+        </section>
+
+        <section id="comparison">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Operational Clarity & Intelligence</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="card current">
+                        <h3>Where Things Stand Today</h3>
+                        <ul>
+                            <li><strong>Booking Blindness:</strong> Difficult to spot when a core agent "dips" in instructions, leaving the door open for competitors to move in.</li>
+                            <li><strong>Public Transport Logistics:</strong> Coordinating a mobile team on public transport is manually intensive without live visibility of location.</li>
+                            <li><strong>Billing Logistics:</strong> Managing 20 different landlords while communicating through one agent is a manual cross-reference headache.</li>
+                            <li><strong>Marketing Overheads:</strong> Relying on separate software like Mailchimp adds cost and requires manual data export to stay updated.</li>
+                        </ul>
+                    </div>
+                    <div class="card future">
+                        <h3>The BigChange Centralized Solution</h3>
+                        <ul>
+                            <li><strong>Relationship Intelligence:</strong> Run reports to see booking trends per agent. Identify dips immediately and proactively manage the account.</li>
+                            <li><strong>Public Transport Visibility:</strong> Track the mobile team via the app to quickly identify the closest clerk for last-minute reactive bookings.</li>
+                            <li><strong>Automated Billing Hierarchy:</strong> Invoices automatically address the landlord but link to the agent record for communication, keeping finance accurate.</li>
+                            <li><strong>Integrated Marketing:</strong> Send mass email and SMS updates directly from the CRM, removing the need for external software subscriptions.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" style="background-color: white;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Hyper-Targeted Operational Solutions</h2>
+                    <p>Building the operational thread to support your 1,600 property portfolio.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="detail-card">
+                        <h4>Consolidating Marketing Costs</h4>
+                        <p>BigChange removes the need for software like Mailchimp. You can filter your database by agent type or booking volume and send personalized mass emails or SMS updates directly from the CRM using professional templates.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Monitoring Client Trends</h4>
+                        <p>Avoid losing agents to competitors. The system tracks instructional volume per client, flagging if an agent’s monthly bookings decrease so management can intervene before they go elsewhere.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Agent-Landlord Hierarchy</h4>
+                        <p>We handle the 1-agent-to-20-landlord relationship. BigChange links the property to the landlord for billing purposes while keeping the agent as the primary contact for all scheduling updates.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Public Transport Coordination</h4>
+                        <p>Using the mobile app's location services and Google Maps data, office staff can see where clerks are in the city. This allows for the instant identification of the nearest clerk for inspections.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Automated Reminders</h4>
+                        <p>Save hours of management time. Once a job is booked, BigChange automatically sends confirmations and reminders to tenants, ensuring they are ready for the appointment without manual calls.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Safe Contractor Compliance</h4>
+                        <p>As the team grows, the system can be programmed so that clerks cannot begin an inspection until they have signed off a mandatory safety check or risk assessment on their phone.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" style="background-color: var(--bc-light-grey);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Roadmap to Operational Scalability</h2>
+                </div>
+                <div class="timeline">
+                    <div class="step">
+                        <h3>Portfolio Import & Tidy</h3>
+                        <p>The current agent and property lists are exported and cleaned before being imported into BigChange to give the business a fresh, organized start for the 1,600 property history.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Scheduling & Reminders Setup</h3>
+                        <p>We configure the "Inventory Check-in" and "Check-out" job types and set up the automated tenant notifications to handle the logistical heavy lifting.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Empowering the Mobile Team</h3>
+                        <p>The team is trained on the mobile app. It works 100% offline, allowing them to log job status and essential compliance data even in basement flats with no signal.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Client Relationship Launch</h3>
+                        <p>We set up the "booking dip" reports and mass-marketing templates, allowing management to filter agents by volume and send personalized offers to drive new business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <h2 style="color: white; border: none;">Become Unstoppable with BigChange</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">We look forward to reviewing the sales generation side of the system with you next Friday.</p>
+                <div style="margin-bottom: 3rem;">
+                    <p><strong>Next Follow-up:</strong> Friday, Jan 23rd @ 4:00 PM</p>
+                </div>
+                <p style="opacity: 0.7;">&copy; 2026 BigChange. Prepared specifically for Optimal Inventories.</p>
+            </div>
+        </footer>
+    </main>
+
+</body>
+</html>
